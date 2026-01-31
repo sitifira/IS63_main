@@ -79,15 +79,44 @@ $data = mysqli_fetch_array($edit);
                                 <label for="exampleInputEmail1" class="form-label">Jurusan</label>
                                 <select class="form-control" name="jur" id="">
                                     <option value="">-Pilih Jurusan-</option>
-                                    <option <?php echo $data['jur']=='IPA' ? 'selected' : '' ?> value="IPA">IPA</option>
-                                    <option <?php echo $data['jur']=='IPS' ? 'selected' : '' ?> value="IPS">IPS</option>
-                                    <option <?php echo $data['jur']=='Bahasa' ? 'selected' : '' ?> value="Bahasa">Bahasa</option>
+                                    <?php 
+                                        //kode untuk looping datat jurusan
+                                        include_once('../koneksi.php');
+                                        $qry_jur = "SELECT * FROM jurusan";
+                                        $data_jur = mysqli_query($koneksi,$qry_jur);
+                                        foreach($data_jur as $item_jur){
+                                    ?>
+                                    <option <?php echo $data['id_jur'] == $item_jur['id'] ? 'selected' : '' ?> value="<?=$item_jur['id']?>"><?=$item_jur['kode_jrs']?> - <?=$item_jur['nama_jrs']?></option>
+                                    <?php
+                                        //penutup kode looping jurusan
+                                        }
+                                    ?>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Gelombang</label>
+                                <select class="form-control" name="gel" id="">
+                                    <option value="">-Pilih Gelombang-</option>
+                                    <?php 
+                                        //kode untuk looping datat gelombang
+                                        include_once('../koneksi.php');
+                                        $qry_gel = "SELECT * FROM gelombang";
+                                        $data_gel = mysqli_query($koneksi,$qry_gel);
+                                        foreach($data_gel as $item_gel){
+                                    ?>
+                                    <option <?php echo $data['id_gel'] == $item_gel['id'] ? 'selected' : '' ?> value="<?=$item_gel['id']?>"><?=$item_gel['nm_gelombang']?></option>
+                                    <?php
+                                        //penutup kode looping gelombang
+                                        }
+                                    ?>
                                 </select>
                             </div>
                             <div class="mb-3">
                                 <label for="exampleInputEmail1" class="form-label">Foto</label>
-                                <input name="foto" type="file" class="form-control" id="exampleInputEmail1"
+                                <input name="foto" type="file" accept="image/*" class="form-control" id="exampleInputEmail1"
                                     aria-describedby="emailHelp">
+                                <div id="emailHelp" class="form-text">Abaikan jika foto tidak diubah</div>
                             </div>
                             <button type="submit" class="btn btn-primary">Submit</button>
                         </form>

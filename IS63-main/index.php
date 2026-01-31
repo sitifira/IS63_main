@@ -6,6 +6,7 @@
     <title>belajar web programming</title>
 </head>
 <body>
+    <p><a href="biodata/index.php" target="_blank">Buka Biodata di Browser</a></p>
     <?php
         // echo "Hello World";
 
